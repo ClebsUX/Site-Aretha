@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DNA do Criador — Aretha</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --deep: #1A1008;
+    --warm: #2E1F0E;
+    --cream: #F5EFE6;
+    --rose: #C4857A;
+    --parchment: #EDE3D5;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background-color: var(--deep);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(201,169,110,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(196,133,122,0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 40px 80px;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 64px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.2s forwards;
+  }
+  .eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .eyebrow::before, .eyebrow::after {
+    content: '';
+    width: 48px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .eyebrow::after { background: linear-gradient(90deg, var(--gold), transparent); }
+  .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(56px, 8vw, 88px);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .name em { color: var(--gold); font-style: italic; }
+  .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+    margin-top: 16px;
+  }
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    opacity: 0.25;
+    font-size: 13px;
+    letter-spacing: 12px;
+    margin: 8px 0;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .grid-full { grid-template-columns: 1fr; }
+  .card {
+    background: linear-gradient(135deg, rgba(46,31,14,0.6) 0%, rgba(26,16,8,0.8) 100%);
+    border: 1px solid rgba(201,169,110,0.18);
+    border-radius: 2px;
+    padding: 28px 28px 24px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: linear-gradient(180deg, var(--gold), transparent);
+  }
+  .card:hover { border-color: rgba(201,169,110,0.4); transform: translateY(-2px); }
+  .card.visible {
+    opacity: 1; transform: translateY(0);
+    transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s ease;
+  }
+  .card-label {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    opacity: 0.8;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--cream);
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .card-text {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: rgba(245,239,230,0.72);
+    font-weight: 300;
+  }
+  .card-text strong { color: var(--gold-light); font-weight: 400; }
+  .card-highlight {
+    background: linear-gradient(135deg, rgba(201,169,110,0.12) 0%, rgba(196,133,122,0.06) 100%);
+    border-color: rgba(201,169,110,0.35);
+  }
+  .card-highlight::before { background: linear-gradient(180deg, var(--rose), var(--gold)); }
+  .card-quote {
+    background: linear-gradient(135deg, rgba(46,31,14,0.4) 0%, rgba(26,16,8,0.9) 100%);
+    border-color: rgba(201,169,110,0.25);
+    text-align: center;
+    padding: 40px 36px;
+  }
+  .card-quote::before { display: none; }
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 0.5;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--cream);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+  .quote-attr {
+    margin-top: 16px;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    opacity: 0.6;
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pill {
+    font-family: 'Cinzel', serif;
+    font-size: 9.5px;
+    letter-spacing: 0.15em;
+    color: var(--gold-light);
+    border: 1px solid rgba(201,169,110,0.3);
+    padding: 5px 12px;
+    border-radius: 1px;
+    background: rgba(201,169,110,0.06);
+  }
+  .success-row { display: flex; gap: 16px; margin-top: 12px; }
+  .success-item { flex: 1; display: flex; align-items: flex-start; gap: 10px; }
+  .success-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 6px;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(201,169,110,0.5);
+  }
+  .footer {
+    text-align: center;
+    margin-top: 64px;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.2s forwards;
+  }
+  .footer-cross { font-size: 24px; color: var(--gold); opacity: 0.5; margin-bottom: 12px; letter-spacing: 8px; }
+  .footer-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: rgba(201,169,110,0.5);
+    letter-spacing: 0.1em;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (max-width: 640px) {
+    .page { padding: 40px 20px 60px; }
+    .grid, .grid-3 { grid-template-columns: 1fr; }
+    .success-row { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <div class="eyebrow">DNA do Criador</div>
+    <div class="name"><em>Aretha</em></div>
+    <div class="ornament">✦ ✦ ✦</div>
+    <div class="tagline">Vida de Oração · Fé · Transformação · Propósito</div>
+  </div>
+
+  <div class="grid">
+    <div class="card card-highlight" data-delay="0">
+      <div class="card-label">Identidade & História</div>
+      <div class="card-title">Quem sou eu</div>
+      <div class="card-text">
+        Criadora de conteúdo cristã que acredita que <strong>Deus pode falar através dela.</strong> Minha história é marcada por fraqueza e cura — aprendi a reconhecer minhas limitações para que Deus pudesse me transformar de dentro para fora. Me orgulho de cada passo dessa jornada de <strong>fé e vulnerabilidade.</strong>
+      </div>
+    </div>
+    <div class="card" data-delay="100">
+      <div class="card-label">Missão</div>
+      <div class="card-title">Para quem eu falo</div>
+      <div class="card-text">
+        Falo para <strong>mulheres cristãs e mães</strong> que já se sentiram fracas, apáticas espiritualmente ou distantes de Deus. Quero ser a prova viva de que a transformação é real — sem fingir ser perfeita, mas sendo <strong>autêntica e fiel ao chamado.</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-full">
+    <div class="card card-quote" data-delay="150">
+      <span class="quote-mark">"</span>
+      <div class="quote-text">Sair da apatia espiritual e descobrir o poder de uma vida de oração — essa é a transformação que entrego.</div>
+      <div class="quote-attr">— Aretha</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card" data-delay="200">
+      <div class="card-label">Objetivos</div>
+      <div class="card-title">O que eu construo</div>
+      <div class="card-text">
+        <strong>1.</strong> Alcançar mulheres que já se sentiram fracas e deprimidas<br><br>
+        <strong>2.</strong> Ser inspiração para quem depende de Deus<br><br>
+        <strong>3.</strong> Criar conteúdo humano e real — sem aparências de perfeição
+      </div>
+    </div>
+    <div class="card" data-delay="250">
+      <div class="card-label">Transformação Entregue</div>
+      <div class="card-title">Dores que resolvo</div>
+      <div class="card-text">
+        Minha audiência busca <strong>aprender a orar</strong> de verdade e se identificar com alguém que viveu o que elas sentem. A dor central é a <strong>apatia espiritual</strong> — e meu conteúdo é o caminho de volta à vida com Deus.
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-3">
+    <div class="card" data-delay="300">
+      <div class="card-label">Autoridade</div>
+      <div class="card-title">Falo com confiança</div>
+      <div class="pills">
+        <span class="pill">Vida de Oração</span>
+        <span class="pill">Fé em Deus</span>
+        <span class="pill">Vulnerabilidade</span>
+        <span class="pill">Obediência</span>
+      </div>
+    </div>
+    <div class="card" data-delay="350">
+      <div class="card-label">Explorar</div>
+      <div class="card-title">Próximo horizonte</div>
+      <div class="pills">
+        <span class="pill">Força Espiritual</span>
+        <span class="pill">Mulher de Deus</span>
+        <span class="pill">Rotina com Fé</span>
+      </div>
+    </div>
+    <div class="card" data-delay="400">
+      <div class="card-label">Comunicação</div>
+      <div class="card-title">Meu jeito de falar</div>
+      <div class="card-text">
+        <strong>Direta e didática.</strong><br>Vídeos curtos no Instagram e TikTok. Inspirada em Fabíola Melo, Carmozina Joyce e Pastora Raquel Lima.
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card card-highlight" data-delay="450">
+      <div class="card-label">Maior Conquista & Lição</div>
+      <div class="card-title">O que me formou</div>
+      <div class="card-text">
+        <strong>Conquista:</strong> Entregar minha vida a Jesus — e tudo que veio depois disso.<br><br>
+        <strong>Lição mais difícil:</strong> Achar que tenho o controle de tudo. Aprender a soltar foi o que me libertou.
+      </div>
+    </div>
+    <div class="card" data-delay="500">
+      <div class="card-label">Desafios Reais</div>
+      <div class="card-title">O que me trava</div>
+      <div class="card-text">
+        <strong>No tempo:</strong> As distrações da rotina consomem energia que poderia ir para o conteúdo.<br><br>
+        <strong>Na criação:</strong> O medo de não conseguir transmitir com calma e não atingir o coração do meu público.
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-full">
+    <div class="card" data-delay="550">
+      <div class="card-label">Definição de Sucesso</div>
+      <div class="card-title">O que é vencer pra mim</div>
+      <div class="success-row">
+        <div class="success-item">
+          <div class="success-dot"></div>
+          <div class="card-text"><strong>Fazer a vontade de Deus</strong> — não os números, não os likes, não a fama. A obediência é o sucesso.</div>
+        </div>
+        <div class="success-item">
+          <div class="success-dot"></div>
+          <div class="card-text"><strong>Viver uma vida com propósito</strong> — e ajudar outras mulheres a encontrarem o delas através da fé.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-cross">✝️</div>
+    <div class="footer-text">Fase: Iniciante · Plataformas: Instagram & TikTok · Nicho: Lifestyle Cristão</div>
+  </div>
+</div>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const delay = entry.target.dataset.delay || 0;
+        setTimeout(() => entry.target.classList.add('visible'), parseInt(delay));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  cards.forEach(card => observer.observe(card));
+</script>
+</body>
+</html>
